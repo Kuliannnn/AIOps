@@ -1,0 +1,985 @@
+INFO:     Will watch for changes in these directories: ['/Users/raochiyue/Documents/codes/internship/医保平台/backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [86831] using WatchFiles
+ENCRYPTION_KEY未设置,使用默认密钥(仅开发环境)
+INFO:     Started server process [86834]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:51327 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51329 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 10:06:46,287 - app.api.v1.training - INFO - 已取消队列任务: queue_id=1
+2026-01-08 10:06:46,295 - app.services.training - INFO - 训练任务已停止: id=19
+INFO:     127.0.0.1:51334 - "POST /api/v1/training/19/stop HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51337 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 10:14:10,048 - app.services.training - INFO - 训练任务已删除: id=19
+INFO:     127.0.0.1:51946 - "DELETE /api/v1/training/19 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:51949 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51954 - "GET /api/v1/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51955 - "GET /api/v1/models HTTP/1.1" 200 OK
+2026-01-08 10:14:20,297 - app.api.v1.training - INFO - 用户 1 创建训练任务: amazon_temp
+2026-01-08 10:14:20,297 - app.services.training - INFO - 创建训练任务: amazon_temp
+2026-01-08 10:14:20,302 - app.services.training - ERROR - 创建训练任务失败: (pymysql.err.IntegrityError) (1062, "Duplicate entry 'amazon_temp' for key 't_training_task.uk_task_name'")
+[SQL: INSERT INTO t_training_task (task_name, model_id, dataset_id, training_status, algorithm, model_type, framework, data_format, device_type, training_progress, hyperparameters, gpu_config, start_time, end_time, estimated_duration, final_loss, accuracy, output_model_id, checkpoint_path, error_message, log_path, created_at, created_by, updated_at, updated_by, is_deleted, remark) VALUES (%(task_name)s, %(model_id)s, %(dataset_id)s, %(training_status)s, %(algorithm)s, %(model_type)s, %(framework)s, %(data_format)s, %(device_type)s, %(training_progress)s, %(hyperparameters)s, %(gpu_config)s, %(start_time)s, %(end_time)s, %(estimated_duration)s, %(final_loss)s, %(accuracy)s, %(output_model_id)s, %(checkpoint_path)s, %(error_message)s, %(log_path)s, %(created_at)s, %(created_by)s, %(updated_at)s, %(updated_by)s, %(is_deleted)s, %(remark)s)]
+[parameters: {'task_name': 'amazon_temp', 'model_id': 19, 'dataset_id': 23, 'training_status': 1, 'algorithm': 'lora', 'model_type': None, 'framework': None, 'data_format': None, 'device_type': 'gpu', 'training_progress': 0.0, 'hyperparameters': '{"epochs": 3, "batch_size": 8, "learning_rate": 0.001}', 'gpu_config': 'null', 'start_time': None, 'end_time': None, 'estimated_duration': 120, 'final_loss': None, 'accuracy': None, 'output_model_id': None, 'checkpoint_path': None, 'error_message': None, 'log_path': None, 'created_at': datetime.datetime(2026, 1, 8, 10, 14, 20, 299370), 'created_by': 1, 'updated_at': datetime.datetime(2026, 1, 8, 10, 14, 20, 299376), 'updated_by': 1, 'is_deleted': 0, 'remark': None}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-01-08 10:14:20,303 - app.api.v1.training - ERROR - 创建训练任务失败: (pymysql.err.IntegrityError) (1062, "Duplicate entry 'amazon_temp' for key 't_training_task.uk_task_name'")
+[SQL: INSERT INTO t_training_task (task_name, model_id, dataset_id, training_status, algorithm, model_type, framework, data_format, device_type, training_progress, hyperparameters, gpu_config, start_time, end_time, estimated_duration, final_loss, accuracy, output_model_id, checkpoint_path, error_message, log_path, created_at, created_by, updated_at, updated_by, is_deleted, remark) VALUES (%(task_name)s, %(model_id)s, %(dataset_id)s, %(training_status)s, %(algorithm)s, %(model_type)s, %(framework)s, %(data_format)s, %(device_type)s, %(training_progress)s, %(hyperparameters)s, %(gpu_config)s, %(start_time)s, %(end_time)s, %(estimated_duration)s, %(final_loss)s, %(accuracy)s, %(output_model_id)s, %(checkpoint_path)s, %(error_message)s, %(log_path)s, %(created_at)s, %(created_by)s, %(updated_at)s, %(updated_by)s, %(is_deleted)s, %(remark)s)]
+[parameters: {'task_name': 'amazon_temp', 'model_id': 19, 'dataset_id': 23, 'training_status': 1, 'algorithm': 'lora', 'model_type': None, 'framework': None, 'data_format': None, 'device_type': 'gpu', 'training_progress': 0.0, 'hyperparameters': '{"epochs": 3, "batch_size": 8, "learning_rate": 0.001}', 'gpu_config': 'null', 'start_time': None, 'end_time': None, 'estimated_duration': 120, 'final_loss': None, 'accuracy': None, 'output_model_id': None, 'checkpoint_path': None, 'error_message': None, 'log_path': None, 'created_at': datetime.datetime(2026, 1, 8, 10, 14, 20, 299370), 'created_by': 1, 'updated_at': datetime.datetime(2026, 1, 8, 10, 14, 20, 299376), 'updated_by': 1, 'is_deleted': 0, 'remark': None}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+INFO:     127.0.0.1:51967 - "POST /api/v1/training HTTP/1.1" 500 Internal Server Error
+WARNING:  WatchFiles detected changes in 'migrations/fix_training_task_unique_index.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [86834]
+ENCRYPTION_KEY未设置,使用默认密钥(仅开发环境)
+INFO:     Started server process [88797]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app/services/training.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [88797]
+ENCRYPTION_KEY未设置,使用默认密钥(仅开发环境)
+INFO:     Started server process [88820]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57013 - "GET /api/v1/training HTTP/1.1" 401 Unauthorized
+INFO:     127.0.0.1:57014 - "GET /api/v1/training HTTP/1.1" 401 Unauthorized
+2026-01-08 11:16:40,837 - passlib.handlers.bcrypt - WARNING - (trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+2026-01-08 11:16:41,251 - app.services.audit_service_v2 - INFO - 审计日志记录成功: haha - login - auth
+INFO:     127.0.0.1:57030 - "POST /api/v1/auth/login HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57040 - "GET /api/v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57043 - "GET /api/v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57060 - "GET /api/v1/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57063 - "GET /api/v1/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57078 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57081 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:16:58,260 - app.api.v1.training - INFO - ✅ 训练任务已提交到队列: task_id=18, queue_id=2, status=pending
+2026-01-08 11:16:58,264 - app.api.v1.training - INFO - 🚀 启动模拟训练: TestTraining-Happy-1767766018
+INFO:     127.0.0.1:57084 - "POST /api/v1/training/18/start HTTP/1.1" 200 OK
+2026-01-08 11:16:58,278 - app.services.training_executor - INFO - 开始执行训练任务: TestTraining-Happy-1767766018 (id=18)
+2026-01-08 11:16:58,289 - app.services.notebook_executor - INFO - 创建训练Notebook: notebooks/task_18/training_18.ipynb
+2026-01-08 11:16:58,290 - app.services.training_executor - INFO - 执行训练脚本: notebooks/task_18/training_18.ipynb
+2026-01-08 11:16:58,290 - app.services.notebook_executor - INFO - 执行Notebook: python -m papermill notebooks/task_18/training_18.ipynb notebooks/outputs/task_18_output.ipynb --kernel python3 --log-output --progress-bar
+INFO:     127.0.0.1:57088 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:17:01,483 - app.services.notebook_executor - ERROR - Notebook执行失败: task_id=18
+2026-01-08 11:17:01,484 - app.services.training_executor - ERROR - 训练任务执行失败: Input Notebook:  notebooks/task_18/training_18.ipynb
+Output Notebook: notebooks/outputs/task_18_output.ipynb
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/__main__.py", line 4, in <module>
+    papermill()
+    ~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/cli.py", line 235, in papermill
+    execute_notebook(
+    ~~~~~~~~~~~~~~~~^
+        input_path=input_path,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        execution_timeout=execution_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/execute.py", line 116, in execute_notebook
+    nb = papermill_engines.execute_notebook_with_engine(
+        engine_name,
+    ...<9 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 48, in execute_notebook_with_engine
+    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 370, in execute_notebook
+    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 442, in execute_managed_notebook
+    return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/clientwrap.py", line 43, in execute
+    with self.setup_kernel(**kwargs):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 600, in setup_kernel
+    self.start_new_kernel(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 97, in wrapper
+    raise e
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/app/services/training_executor.py", line 120, in execute_training
+    raise Exception(result.get("error", "未知错误"))
+Exception: Input Notebook:  notebooks/task_18/training_18.ipynb
+Output Notebook: notebooks/outputs/task_18_output.ipynb
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/__main__.py", line 4, in <module>
+    papermill()
+    ~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/cli.py", line 235, in papermill
+    execute_notebook(
+    ~~~~~~~~~~~~~~~~^
+        input_path=input_path,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        execution_timeout=execution_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/execute.py", line 116, in execute_notebook
+    nb = papermill_engines.execute_notebook_with_engine(
+        engine_name,
+    ...<9 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 48, in execute_notebook_with_engine
+    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 370, in execute_notebook
+    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 442, in execute_managed_notebook
+    return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/clientwrap.py", line 43, in execute
+    with self.setup_kernel(**kwargs):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 600, in setup_kernel
+    self.start_new_kernel(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 97, in wrapper
+    raise e
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+
+2026-01-08 11:17:01,504 - app.services.training_executor - INFO - 已释放队列任务资源: queue_id=2
+INFO:     127.0.0.1:57117 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57120 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57132 - "GET /api/v1/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57133 - "GET /api/v1/models HTTP/1.1" 200 OK
+2026-01-08 11:17:21,728 - app.api.v1.training - INFO - 用户 1 创建训练任务: amazon_temp
+2026-01-08 11:17:21,728 - app.services.training - INFO - 创建训练任务: amazon_temp
+2026-01-08 11:17:21,733 - app.services.training - ERROR - 创建训练任务失败: (pymysql.err.IntegrityError) (1062, "Duplicate entry 'amazon_temp' for key 't_training_task.uk_task_name'")
+[SQL: INSERT INTO t_training_task (task_name, model_id, dataset_id, training_status, algorithm, model_type, framework, data_format, device_type, training_progress, hyperparameters, gpu_config, start_time, end_time, estimated_duration, final_loss, accuracy, output_model_id, checkpoint_path, error_message, log_path, created_at, created_by, updated_at, updated_by, is_deleted, remark) VALUES (%(task_name)s, %(model_id)s, %(dataset_id)s, %(training_status)s, %(algorithm)s, %(model_type)s, %(framework)s, %(data_format)s, %(device_type)s, %(training_progress)s, %(hyperparameters)s, %(gpu_config)s, %(start_time)s, %(end_time)s, %(estimated_duration)s, %(final_loss)s, %(accuracy)s, %(output_model_id)s, %(checkpoint_path)s, %(error_message)s, %(log_path)s, %(created_at)s, %(created_by)s, %(updated_at)s, %(updated_by)s, %(is_deleted)s, %(remark)s)]
+[parameters: {'task_name': 'amazon_temp', 'model_id': 19, 'dataset_id': 23, 'training_status': 1, 'algorithm': 'lora', 'model_type': None, 'framework': None, 'data_format': None, 'device_type': 'gpu', 'training_progress': 0.0, 'hyperparameters': '{"epochs": 3, "batch_size": 8, "learning_rate": 0.001}', 'gpu_config': 'null', 'start_time': None, 'end_time': None, 'estimated_duration': 120, 'final_loss': None, 'accuracy': None, 'output_model_id': None, 'checkpoint_path': None, 'error_message': None, 'log_path': None, 'created_at': datetime.datetime(2026, 1, 8, 11, 17, 21, 729832), 'created_by': 1, 'updated_at': datetime.datetime(2026, 1, 8, 11, 17, 21, 729838), 'updated_by': 1, 'is_deleted': 0, 'remark': None}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2026-01-08 11:17:21,733 - app.api.v1.training - ERROR - 创建训练任务失败: (pymysql.err.IntegrityError) (1062, "Duplicate entry 'amazon_temp' for key 't_training_task.uk_task_name'")
+[SQL: INSERT INTO t_training_task (task_name, model_id, dataset_id, training_status, algorithm, model_type, framework, data_format, device_type, training_progress, hyperparameters, gpu_config, start_time, end_time, estimated_duration, final_loss, accuracy, output_model_id, checkpoint_path, error_message, log_path, created_at, created_by, updated_at, updated_by, is_deleted, remark) VALUES (%(task_name)s, %(model_id)s, %(dataset_id)s, %(training_status)s, %(algorithm)s, %(model_type)s, %(framework)s, %(data_format)s, %(device_type)s, %(training_progress)s, %(hyperparameters)s, %(gpu_config)s, %(start_time)s, %(end_time)s, %(estimated_duration)s, %(final_loss)s, %(accuracy)s, %(output_model_id)s, %(checkpoint_path)s, %(error_message)s, %(log_path)s, %(created_at)s, %(created_by)s, %(updated_at)s, %(updated_by)s, %(is_deleted)s, %(remark)s)]
+[parameters: {'task_name': 'amazon_temp', 'model_id': 19, 'dataset_id': 23, 'training_status': 1, 'algorithm': 'lora', 'model_type': None, 'framework': None, 'data_format': None, 'device_type': 'gpu', 'training_progress': 0.0, 'hyperparameters': '{"epochs": 3, "batch_size": 8, "learning_rate": 0.001}', 'gpu_config': 'null', 'start_time': None, 'end_time': None, 'estimated_duration': 120, 'final_loss': None, 'accuracy': None, 'output_model_id': None, 'checkpoint_path': None, 'error_message': None, 'log_path': None, 'created_at': datetime.datetime(2026, 1, 8, 11, 17, 21, 729832), 'created_by': 1, 'updated_at': datetime.datetime(2026, 1, 8, 11, 17, 21, 729838), 'updated_by': 1, 'is_deleted': 0, 'remark': None}]
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+INFO:     127.0.0.1:57140 - "POST /api/v1/training HTTP/1.1" 500 Internal Server Error
+2026-01-08 11:19:42,175 - app.api.v1.training - INFO - 用户 1 创建训练任务: amazon_temp
+2026-01-08 11:19:42,176 - app.services.training - INFO - 创建训练任务: amazon_temp
+2026-01-08 11:19:42,184 - app.services.training - INFO - 训练任务创建成功: id=22
+INFO:     127.0.0.1:57393 - "POST /api/v1/training HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57396 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:19:43,843 - app.api.v1.training - INFO - ✅ 训练任务已提交到队列: task_id=22, queue_id=3, status=pending
+2026-01-08 11:19:43,848 - app.api.v1.training - INFO - 🚀 启动模拟训练: amazon_temp
+INFO:     127.0.0.1:57399 - "POST /api/v1/training/22/start HTTP/1.1" 200 OK
+2026-01-08 11:19:43,857 - app.services.training_executor - INFO - 开始执行训练任务: amazon_temp (id=22)
+2026-01-08 11:19:43,869 - app.services.notebook_executor - INFO - 创建训练Notebook: notebooks/task_22/training_22.ipynb
+2026-01-08 11:19:43,869 - app.services.training_executor - INFO - 执行训练脚本: notebooks/task_22/training_22.ipynb
+2026-01-08 11:19:43,870 - app.services.notebook_executor - INFO - 执行Notebook: python -m papermill notebooks/task_22/training_22.ipynb notebooks/outputs/task_22_output.ipynb --kernel python3 --log-output --progress-bar
+INFO:     127.0.0.1:57402 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:19:44,623 - app.services.notebook_executor - ERROR - Notebook执行失败: task_id=22
+2026-01-08 11:19:44,623 - app.services.training_executor - ERROR - 训练任务执行失败: Input Notebook:  notebooks/task_22/training_22.ipynb
+Output Notebook: notebooks/outputs/task_22_output.ipynb
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/__main__.py", line 4, in <module>
+    papermill()
+    ~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/cli.py", line 235, in papermill
+    execute_notebook(
+    ~~~~~~~~~~~~~~~~^
+        input_path=input_path,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        execution_timeout=execution_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/execute.py", line 116, in execute_notebook
+    nb = papermill_engines.execute_notebook_with_engine(
+        engine_name,
+    ...<9 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 48, in execute_notebook_with_engine
+    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 370, in execute_notebook
+    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 442, in execute_managed_notebook
+    return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/clientwrap.py", line 43, in execute
+    with self.setup_kernel(**kwargs):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 600, in setup_kernel
+    self.start_new_kernel(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 97, in wrapper
+    raise e
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/app/services/training_executor.py", line 120, in execute_training
+    raise Exception(result.get("error", "未知错误"))
+Exception: Input Notebook:  notebooks/task_22/training_22.ipynb
+Output Notebook: notebooks/outputs/task_22_output.ipynb
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/__main__.py", line 4, in <module>
+    papermill()
+    ~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/cli.py", line 235, in papermill
+    execute_notebook(
+    ~~~~~~~~~~~~~~~~^
+        input_path=input_path,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        execution_timeout=execution_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/execute.py", line 116, in execute_notebook
+    nb = papermill_engines.execute_notebook_with_engine(
+        engine_name,
+    ...<9 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 48, in execute_notebook_with_engine
+    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 370, in execute_notebook
+    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 442, in execute_managed_notebook
+    return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/clientwrap.py", line 43, in execute
+    with self.setup_kernel(**kwargs):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 600, in setup_kernel
+    self.start_new_kernel(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 97, in wrapper
+    raise e
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+
+2026-01-08 11:19:44,634 - app.services.training_executor - INFO - 已释放队列任务资源: queue_id=3
+INFO:     127.0.0.1:57421 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57422 - "GET /api/v1/training HTTP/1.1" 200 OK
+WARNING:  WatchFiles detected changes in 'app/services/training_executor.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [88820]
+ENCRYPTION_KEY未设置,使用默认密钥(仅开发环境)
+INFO:     Started server process [89170]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+WARNING:  WatchFiles detected changes in 'app/services/training_executor.py'. Reloading...
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [89170]
+ENCRYPTION_KEY未设置,使用默认密钥(仅开发环境)
+INFO:     Started server process [89180]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:57600 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57604 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57607 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57696 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57697 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:22:51,421 - app.services.training - INFO - 训练任务已删除: id=22, 原名称: amazon_temp
+INFO:     127.0.0.1:57700 - "DELETE /api/v1/training/22 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:57703 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57709 - "GET /api/v1/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57710 - "GET /api/v1/models HTTP/1.1" 200 OK
+2026-01-08 11:23:01,420 - app.api.v1.training - INFO - 用户 1 创建训练任务: amazon_temp
+2026-01-08 11:23:01,420 - app.services.training - INFO - 创建训练任务: amazon_temp
+2026-01-08 11:23:01,440 - app.services.training - INFO - 训练任务创建成功: id=23
+INFO:     127.0.0.1:57730 - "POST /api/v1/training HTTP/1.1" 201 Created
+INFO:     127.0.0.1:57733 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:23:03,475 - app.api.v1.training - INFO - ✅ 训练任务已提交到队列: task_id=23, queue_id=4, status=pending
+2026-01-08 11:23:03,483 - app.api.v1.training - INFO - 🚀 启动模拟训练: amazon_temp
+INFO:     127.0.0.1:57738 - "POST /api/v1/training/23/start HTTP/1.1" 200 OK
+2026-01-08 11:23:03,504 - app.services.training_executor - INFO - 开始执行训练任务: amazon_temp (id=23)
+2026-01-08 11:23:03,515 - app.services.notebook_executor - INFO - 创建训练Notebook: notebooks/task_23/training_23.ipynb
+2026-01-08 11:23:03,515 - app.services.training_executor - INFO - 执行训练脚本: notebooks/task_23/training_23.ipynb
+2026-01-08 11:23:03,515 - app.services.notebook_executor - INFO - 执行Notebook: python -m papermill notebooks/task_23/training_23.ipynb notebooks/outputs/task_23_output.ipynb --kernel python3 --log-output --progress-bar
+INFO:     127.0.0.1:57741 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:23:04,301 - app.services.notebook_executor - ERROR - Notebook执行失败: task_id=23
+2026-01-08 11:23:04,301 - app.services.training_executor - ERROR - 训练任务执行失败: Input Notebook:  notebooks/task_23/training_23.ipynb
+Output Notebook: notebooks/outputs/task_23_output.ipynb
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/__main__.py", line 4, in <module>
+    papermill()
+    ~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/cli.py", line 235, in papermill
+    execute_notebook(
+    ~~~~~~~~~~~~~~~~^
+        input_path=input_path,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        execution_timeout=execution_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/execute.py", line 116, in execute_notebook
+    nb = papermill_engines.execute_notebook_with_engine(
+        engine_name,
+    ...<9 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 48, in execute_notebook_with_engine
+    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 370, in execute_notebook
+    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 442, in execute_managed_notebook
+    return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/clientwrap.py", line 43, in execute
+    with self.setup_kernel(**kwargs):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 600, in setup_kernel
+    self.start_new_kernel(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 97, in wrapper
+    raise e
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/app/services/training_executor.py", line 120, in execute_training
+    raise Exception(result.get("error", "未知错误"))
+Exception: Input Notebook:  notebooks/task_23/training_23.ipynb
+Output Notebook: notebooks/outputs/task_23_output.ipynb
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/__main__.py", line 4, in <module>
+    papermill()
+    ~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/cli.py", line 235, in papermill
+    execute_notebook(
+    ~~~~~~~~~~~~~~~~^
+        input_path=input_path,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        execution_timeout=execution_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/execute.py", line 116, in execute_notebook
+    nb = papermill_engines.execute_notebook_with_engine(
+        engine_name,
+    ...<9 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 48, in execute_notebook_with_engine
+    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 370, in execute_notebook
+    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 442, in execute_managed_notebook
+    return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/clientwrap.py", line 43, in execute
+    with self.setup_kernel(**kwargs):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 600, in setup_kernel
+    self.start_new_kernel(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 97, in wrapper
+    raise e
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+
+2026-01-08 11:23:04,318 - app.services.training_executor - INFO - 已释放队列任务资源: queue_id=4
+INFO:     127.0.0.1:57760 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59912 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59913 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:48:11,124 - app.services.training - INFO - 训练任务已删除: id=23, 原名称: amazon_temp
+INFO:     127.0.0.1:59933 - "DELETE /api/v1/training/23 HTTP/1.1" 204 No Content
+INFO:     127.0.0.1:59936 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59943 - "GET /api/v1/datasets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59944 - "GET /api/v1/models HTTP/1.1" 200 OK
+2026-01-08 11:48:19,980 - app.api.v1.training - INFO - 用户 1 创建训练任务: amazon_temp
+2026-01-08 11:48:19,981 - app.services.training - INFO - 创建训练任务: amazon_temp
+2026-01-08 11:48:19,988 - app.services.training - INFO - 训练任务创建成功: id=24
+INFO:     127.0.0.1:59953 - "POST /api/v1/training HTTP/1.1" 201 Created
+INFO:     127.0.0.1:59957 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:48:21,825 - app.api.v1.training - INFO - ✅ 训练任务已提交到队列: task_id=24, queue_id=5, status=pending
+2026-01-08 11:48:21,830 - app.api.v1.training - INFO - 🚀 启动模拟训练: amazon_temp
+INFO:     127.0.0.1:59964 - "POST /api/v1/training/24/start HTTP/1.1" 200 OK
+2026-01-08 11:48:21,839 - app.services.training_executor - INFO - 开始执行训练任务: amazon_temp (id=24)
+2026-01-08 11:48:21,851 - app.services.notebook_executor - INFO - 创建训练Notebook: notebooks/task_24/training_24.ipynb
+2026-01-08 11:48:21,851 - app.services.training_executor - INFO - 执行训练脚本: notebooks/task_24/training_24.ipynb
+2026-01-08 11:48:21,851 - app.services.notebook_executor - INFO - 执行Notebook: python -m papermill notebooks/task_24/training_24.ipynb notebooks/outputs/task_24_output.ipynb --kernel python3 --log-output --progress-bar
+INFO:     127.0.0.1:59967 - "GET /api/v1/training HTTP/1.1" 200 OK
+2026-01-08 11:48:22,788 - app.services.notebook_executor - ERROR - Notebook执行失败: task_id=24
+2026-01-08 11:48:22,788 - app.services.training_executor - ERROR - 训练任务执行失败: Input Notebook:  notebooks/task_24/training_24.ipynb
+Output Notebook: notebooks/outputs/task_24_output.ipynb
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/__main__.py", line 4, in <module>
+    papermill()
+    ~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/cli.py", line 235, in papermill
+    execute_notebook(
+    ~~~~~~~~~~~~~~~~^
+        input_path=input_path,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        execution_timeout=execution_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/execute.py", line 116, in execute_notebook
+    nb = papermill_engines.execute_notebook_with_engine(
+        engine_name,
+    ...<9 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 48, in execute_notebook_with_engine
+    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 370, in execute_notebook
+    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 442, in execute_managed_notebook
+    return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/clientwrap.py", line 43, in execute
+    with self.setup_kernel(**kwargs):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 600, in setup_kernel
+    self.start_new_kernel(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 97, in wrapper
+    raise e
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/app/services/training_executor.py", line 120, in execute_training
+    raise Exception(result.get("error", "未知错误"))
+Exception: Input Notebook:  notebooks/task_24/training_24.ipynb
+Output Notebook: notebooks/outputs/task_24_output.ipynb
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]No such kernel named python3
+Traceback (most recent call last):
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+Executing:   0%|          | 0/7 [00:00<?, ?cell/s]
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/__main__.py", line 4, in <module>
+    papermill()
+    ~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1485, in __call__
+    return self.main(*args, **kwargs)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1406, in main
+    rv = self.invoke(ctx)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 1269, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/core.py", line 824, in invoke
+    return callback(*args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/click/decorators.py", line 34, in new_func
+    return f(get_current_context(), *args, **kwargs)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/cli.py", line 235, in papermill
+    execute_notebook(
+    ~~~~~~~~~~~~~~~~^
+        input_path=input_path,
+        ^^^^^^^^^^^^^^^^^^^^^^
+    ...<15 lines>...
+        execution_timeout=execution_timeout,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/execute.py", line 116, in execute_notebook
+    nb = papermill_engines.execute_notebook_with_engine(
+        engine_name,
+    ...<9 lines>...
+        **engine_kwargs,
+    )
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 48, in execute_notebook_with_engine
+    return self.get_engine(engine_name).execute_notebook(nb, kernel_name, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 370, in execute_notebook
+    cls.execute_managed_notebook(nb_man, kernel_name, log_output=log_output, **kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/engines.py", line 442, in execute_managed_notebook
+    return PapermillNotebookClient(nb_man, **final_kwargs).execute()
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/papermill/clientwrap.py", line 43, in execute
+    with self.setup_kernel(**kwargs):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/contextlib.py", line 141, in __enter__
+    return next(self.gen)
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 600, in setup_kernel
+    self.start_new_kernel(**kwargs)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 165, in wrapped
+    return loop.run_until_complete(inner)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.13/3.13.2/Frameworks/Python.framework/Versions/3.13/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/nbclient/client.py", line 550, in async_start_new_kernel
+    await ensure_async(self.km.start_kernel(extra_arguments=self.extra_arguments, **kwargs))
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_core/utils/__init__.py", line 214, in ensure_async
+    result = await obj
+             ^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 97, in wrapper
+    raise e
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 88, in wrapper
+    out = await method(self, *args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 436, in _async_start_kernel
+    kernel_cmd, kw = await self._async_pre_start_kernel(**kw)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 398, in _async_pre_start_kernel
+    self.kernel_spec,
+    ^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/manager.py", line 196, in kernel_spec
+    self._kernel_spec = self.kernel_spec_manager.get_kernel_spec(self.kernel_name)
+                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+  File "/Users/raochiyue/Documents/codes/internship/医保平台/backend/venv/lib/python3.13/site-packages/jupyter_client/kernelspec.py", line 285, in get_kernel_spec
+    raise NoSuchKernel(kernel_name)
+jupyter_client.kernelspec.NoSuchKernel: No such kernel named python3
+
+2026-01-08 11:48:22,799 - app.services.training_executor - INFO - 已释放队列任务资源: queue_id=5
+INFO:     127.0.0.1:59984 - "GET /api/v1/training HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [89180]
+INFO:     Stopping reloader process [86831]

@@ -1,0 +1,7 @@
+{
+  "task_id": 39,
+  "task_name": "test_full_training_async",
+  "final_loss": 1.0,
+  "epochs": 1,
+  "checkpoint_path": "notebooks/checkpoints/task_39/final_model"
+}

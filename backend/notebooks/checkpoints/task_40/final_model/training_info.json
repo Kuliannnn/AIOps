@@ -1,0 +1,7 @@
+{
+  "task_id": 40,
+  "task_name": "final_complete_test",
+  "final_loss": 0.6,
+  "epochs": 2,
+  "checkpoint_path": "notebooks/checkpoints/task_40/final_model"
+}

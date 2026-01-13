@@ -1,0 +1,37 @@
+{
+  "说明": "真实训练需要HuggingFace格式的预训练模型",
+  "推荐模型": [
+    {
+      "名称": "distilbert-base-multilingual-cased",
+      "大小": "~268MB",
+      "说明": "多语言DistilBERT，支持中文，适合轻量级训练",
+      "下载命令": "from transformers import AutoModel; AutoModel.from_pretrained('distilbert-base-multilingual-cased')"
+    },
+    {
+      "名称": "bert-base-chinese",
+      "大小": "~400MB",
+      "说明": "中文BERT base模型，适合中文文本训练",
+      "下载命令": "from transformers import AutoModel; AutoModel.from_pretrained('bert-base-chinese')"
+    },
+    {
+      "名称": "hfl/chinese-bert-wwm-ext",
+      "大小": "~400MB",
+      "说明": "哈工大讯飞联合实验室中文BERT，全词预训练",
+      "下载命令": "from transformers import AutoModel; AutoModel.from_pretrained('hfl/chinese-bert-wwm-ext')"
+    }
+  ],
+  "下载方法": [
+    "方法1: Python脚本自动下载",
+    "```python",
+    "from transformers import AutoModel, AutoTokenizer",
+    "model = AutoModel.from_pretrained('distilbert-base-multilingual-cased')",
+    "tokenizer = AutoTokenizer.from_pretrained('distilbert-base-multilingual-cased')",
+    "model.save_pretrained('uploads/models/distilbert-base-chinese')",
+    "tokenizer.save_pretrained('uploads/models/distilbert-base-chinese')",
+    "```",
+    "",
+    "方法2: 使用huggingface-cli",
+    "$ pip install huggingface_hub",
+    "$ huggingface-cli download distilbert-base-multilingual-cased --local-dir uploads/models/distilbert-base-chinese"
+  ]
+}
