@@ -80,28 +80,62 @@
 
 ## 快速开始
 
-### 后端启动
+### 📦 完整安装指南
+
+**详细的安装和配置说明请查看:** [SETUP.md](SETUP.md)
+
+### 快速启动（5分钟）
 
 ```bash
+# 1. Clone 项目
+git clone https://github.com/Kuliannnn/AIOps.git
+cd AIOps
+
+# 2. 后端启动
 cd backend
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
 python -m uvicorn app.main:app --reload
-```
 
-后端服务: http://localhost:8000
-API文档: http://localhost:8000/docs
-
-### 前端启动
-
-```bash
+# 3. 前端启动（新终端）
 cd frontend
 npm install
 npm run dev
 ```
 
-前端应用: http://localhost:5173
+**访问地址:**
+- 前端应用: http://localhost:3001
+- 后端API: http://localhost:8000
+- API文档: http://localhost:8000/docs
+
+**默认登录:**
+- 用户名: `admin`
+- 密码: `admin123`
+
+### ⚠️ 重要提示：模型文件下载
+
+由于模型文件较大（200-500 MB），未包含在 Git 仓库中。**下载预训练模型后才能使用训练和评估功能。**
+
+**下载方法:**
+
+```bash
+# 方法 1: 使用自动下载脚本（推荐）
+cd backend
+source venv/bin/activate
+python scripts/download_models.py
+
+# 方法 2: 手动下载
+python -c "
+from transformers import AutoModel, AutoTokenizer
+model = AutoModel.from_pretrained('distilbert-base-chinese')
+tokenizer = AutoTokenizer.from_pretrained('distilbert-base-chinese')
+model.save_pretrained('uploads/models/distilbert-base-chinese')
+tokenizer.save_pretrained('uploads/models/distilbert-base-chinese')
+"
+```
+
+**详细说明:** [SETUP.md - 下载模型文件章节](SETUP.md#下载模型文件)
 
 ## 主要功能
 
@@ -220,6 +254,7 @@ GET /api/v1/manual-evaluation/tasks/{task_id}
 ## 📚 文档
 
 ### 用户文档
+- **[SETUP.md](SETUP.md)** - 📘 **完整安装和配置指南（推荐首先阅读）**
 - [真实训练准备指南](真实训练准备指南.md) - 📘 训练前准备和配置
 - [SUPPORTED_FORMATS.md](SUPPORTED_FORMATS.md) - 📖 完整格式支持说明
 - [QUICK_REFERENCE.md](QUICK_REFERENCE.md) - ⚡ 快速参考和常见问题
@@ -228,6 +263,46 @@ GET /api/v1/manual-evaluation/tasks/{task_id}
 - [训练功能使用指南](docs/训练功能使用指南.md)
 - [Keras和Parquet支持](docs/Keras和Parquet支持更新.md)
 - [训练脚本上传](docs/训练脚本上传指南.md)
+
+---
+
+## 📦 关于大文件说明
+
+### 未包含在 Git 中的文件
+
+为了保持仓库轻量，以下文件未提交到 Git（在 .gitignore 中）:
+
+1. **模型文件** (> 10 MB)
+   - `backend/uploads/models/**/*.safetensors`
+   - `backend/uploads/models/**/*.bin`
+   - `backend/uploads/models/**/*.pth`
+   - `backend/uploads/models/**/*.pt`
+   - `backend/uploads/models/**/*.h5`
+   - `backend/uploads/models/**/*.keras`
+
+2. **数据集文件** (> 10 MB)
+   - `backend/uploads/datasets/*.parquet`
+   - 大型 CSV/JSONL 文件
+
+3. **备份文件**
+   - `backups/` 目录
+
+### 如何获取这些文件
+
+**模型文件:**
+- 使用自动下载脚本: `python backend/scripts/download_models.py`
+- 或从 HuggingFace 手动下载
+- 详细步骤见 [SETUP.md - 下载模型文件](SETUP.md#下载模型文件)
+
+**数据集文件:**
+- 上传你自己的数据集
+- 或使用公开数据集
+
+**为什么这样做？**
+- GitHub 单文件限制: 100 MB
+- 保持仓库克隆速度快
+- 模型文件可从 HuggingFace 等源自动获取
+- 用户可根据需求选择需要的模型
 
 ---
 
