@@ -33,6 +33,23 @@ cd AIOps
 
 ### 2. 后端设置
 
+**方法 A：使用自动化脚本（推荐）**
+
+```bash
+# 进入后端目录
+cd backend
+
+# 运行初始化脚本（自动完成所有设置）
+chmod +x scripts/init_project.sh
+./scripts/init_project.sh
+
+# 启动后端服务
+source venv/bin/activate
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+```
+
+**方法 B：手动设置**
+
 ```bash
 # 进入后端目录
 cd backend
@@ -44,12 +61,34 @@ source venv/bin/activate  # Windows: venv\Scripts\activate
 # 安装依赖
 pip install -r requirements.txt
 
-# 初始化数据库
+# 创建配置文件
+cp .env.example .env
+
+# 初始化数据库（使用 SQLite，无需额外安装）
 python -m scripts.init_db
 
 # 启动后端服务
-python -m uvicorn main:app --reload --host 0.0.0.0 --port 8000
+python -m uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 ```
+
+### 📝 数据库说明
+
+**开发环境（默认）：**
+- 使用 **SQLite** 数据库
+- ✅ 无需额外安装
+- ✅ 自动创建 `medical_ai.db` 文件
+- ✅ 开箱即用
+
+**生产环境：**
+- 使用 **MySQL** 数据库
+- 需要修改 `.env` 文件：
+  ```bash
+  DATABASE_URL=mysql+pymysql://root:password@localhost:3306/medical_ai
+  ```
+- 需要手动创建数据库：
+  ```sql
+  CREATE DATABASE medical_ai;
+  ```
 
 ### 3. 前端设置
 

@@ -13,7 +13,11 @@ class Settings(BaseSettings):
     DEBUG: bool = True
 
     # 数据库配置
-    DATABASE_URL: str = "mysql+pymysql://root:@localhost:3306/medical_ai"
+    # 开发环境默认使用 SQLite，生产环境使用 MySQL
+    DATABASE_URL: str = "sqlite:///./medical_ai.db"
+
+    # 或者使用环境变量切换到 MySQL
+    # DATABASE_URL: str = os.getenv("DATABASE_URL", "sqlite:///./medical_ai.db")
 
     # JWT配置
     SECRET_KEY: str = "your-secret-key-change-in-production"
