@@ -72,7 +72,15 @@ logs/*.pid
 # Model and data files (too large)
 backend/uploads/models/**/*.safetensors
 backend/uploads/models/**/*.bin
+backend/uploads/models/**/*.pth
+backend/uploads/models/**/*.pt
+backend/uploads/models/**/*.h5
+backend/uploads/models/**/*.keras
 backend/uploads/datasets/*.parquet
+
+# Backups
+backups/
+*.backup
 
 # Keep specific important files
 !.env.example
