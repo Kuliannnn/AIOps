@@ -82,9 +82,32 @@
 
 ### 📦 完整安装指南
 
-**详细的安装和配置说明请查看:** [SETUP.md](SETUP.md)
+**详细的安装和配置说明请查看:** [docs/getting-started/SETUP.md](docs/getting-started/SETUP.md)
 
 ### 快速启动（5分钟）
+
+**方法 A：使用自动化脚本（推荐）**
+
+```bash
+# 1. Clone 项目
+git clone https://github.com/Kuliannnn/AIOps.git
+cd AIOps/backend
+
+# 2. 运行初始化脚本（自动完成所有设置）
+chmod +x scripts/init_project.sh
+./scripts/init_project.sh
+
+# 3. 启动后端
+source venv/bin/activate
+python -m uvicorn app.main:app --reload
+
+# 4. 启动前端（新终端）
+cd ../frontend
+npm install
+npm run dev
+```
+
+**方法 B：手动启动**
 
 ```bash
 # 1. Clone 项目
@@ -96,6 +119,8 @@ cd backend
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env  # 创建配置文件
+python -m scripts.init_db  # 初始化 SQLite 数据库
 python -m uvicorn app.main:app --reload
 
 # 3. 前端启动（新终端）
@@ -103,6 +128,19 @@ cd frontend
 npm install
 npm run dev
 ```
+
+### 📝 数据库说明
+
+**开发环境（默认）：**
+- ✅ 使用 **SQLite** 数据库
+- ✅ 无需额外安装，开箱即用
+- ✅ 数据存储在 `backend/medical_ai.db`
+
+**生产环境：**
+- 修改 `backend/.env` 切换到 MySQL：
+  ```bash
+  DATABASE_URL=mysql+pymysql://root:password@localhost:3306/medical_ai
+  ```
 
 **访问地址:**
 - 前端应用: http://localhost:3001
@@ -253,16 +291,21 @@ GET /api/v1/manual-evaluation/tasks/{task_id}
 
 ## 📚 文档
 
-### 用户文档
-- **[SETUP.md](SETUP.md)** - 📘 **完整安装和配置指南（推荐首先阅读）**
-- [真实训练准备指南](真实训练准备指南.md) - 📘 训练前准备和配置
-- [SUPPORTED_FORMATS.md](SUPPORTED_FORMATS.md) - 📖 完整格式支持说明
-- [QUICK_REFERENCE.md](QUICK_REFERENCE.md) - ⚡ 快速参考和常见问题
+### 📖 文档中心
+- **[文档索引](docs/README.md)** - 📚 **完整的文档导航**
+- **[快速开始指南](docs/getting-started/SETUP.md)** - 📘 **安装和配置（推荐首先阅读）**
+
+### 用户指南
+- [真实训练准备指南](docs/user-guides/真实训练准备指南.md) - 训练前准备和配置
+- [训练功能使用指南](docs/user-guides/训练功能使用指南.md) - 如何创建训练任务
+- [真实评估指南](docs/user-guides/REAL_EVALUATION_GUIDE.md) - 评估系统使用
+- [支持的格式](docs/getting-started/SUPPORTED_FORMATS.md) - 模型和数据格式说明
+- [快速参考](docs/getting-started/QUICK_REFERENCE.md) - 常用命令和问题
 
 ### 开发文档
-- [训练功能使用指南](docs/训练功能使用指南.md)
-- [Keras和Parquet支持](docs/Keras和Parquet支持更新.md)
-- [训练脚本上传](docs/训练脚本上传指南.md)
+- [Keras和Parquet支持](docs/development/Keras和Parquet支持更新.md) - 多格式支持
+- [训练脚本上传](docs/user-guides/训练脚本上传指南.md) - 自定义训练脚本
+- [文件组织规范](docs/FILE_ORGANIZATION.md) - 项目结构说明
 
 ---
 
@@ -292,7 +335,7 @@ GET /api/v1/manual-evaluation/tasks/{task_id}
 **模型文件:**
 - 使用自动下载脚本: `python backend/scripts/download_models.py`
 - 或从 HuggingFace 手动下载
-- 详细步骤见 [SETUP.md - 下载模型文件](SETUP.md#下载模型文件)
+- 详细步骤见 [docs/getting-started/SETUP.md - 下载模型文件](docs/getting-started/SETUP.md#下载模型文件)
 
 **数据集文件:**
 - 上传你自己的数据集
